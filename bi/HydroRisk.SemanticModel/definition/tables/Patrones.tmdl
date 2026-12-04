@@ -1,0 +1,61 @@
+table Patrones
+	lineageTag: ba34ad40-5735-45af-b158-28b0ffb939aa
+
+	measure 'Media estacional GWh' = AVERAGE(Patrones[Media GWh])
+		formatString: #,0.0
+		lineageTag: 63a9b188-1bc0-4528-8b3d-f44df396829f
+
+	measure 'Indice estacional' = AVERAGE(Patrones[Indice])
+		formatString: #,0.0
+		lineageTag: 68f7d086-7c37-4fbd-939a-04105db561b0
+
+	measure 'CV estacional' = AVERAGE(Patrones[CV pct])
+		formatString: #,0.0
+		lineageTag: 24ca6b29-68e8-4a4f-888c-4175dfdff9b5
+
+	column Mes
+		dataType: string
+		lineageTag: d241bdfa-40fd-4648-98c8-7a3de30ea365
+		summarizeBy: none
+		sourceColumn: Mes
+
+	column 'Media GWh'
+		dataType: double
+		lineageTag: a00cc659-949a-4583-b33a-e13cc97faf09
+		summarizeBy: none
+		sourceColumn: Media GWh
+
+	column Indice
+		dataType: double
+		lineageTag: 60b7e0e8-bb7f-4a5c-be24-9cf9f6451e82
+		summarizeBy: none
+		sourceColumn: Indice
+
+	column 'CV pct'
+		dataType: double
+		lineageTag: bab3376b-8004-4355-97b0-19ebc4e26a13
+		summarizeBy: none
+		sourceColumn: CV pct
+
+	partition Patrones = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Mes" = nullable text, #"Media GWh" = nullable number, #"Indice" = nullable number, #"CV pct" = nullable number], {
+				        {"01 Ene", 2931.725, 121.27383143463072, 11.73008974191014},
+				        {"02 Feb", 2823.25, 116.99436538522653, 9.357802156702279},
+				        {"03 Mar", 2949.4375, 122.25718181688829, 10.07217402058582},
+				        {"04 Abr", 2908.8625, 120.45003096124765, 10.621859336761933},
+				        {"05 May", 2598.9625, 107.43220688627557, 11.992498771245078},
+				        {"06 Jun", 2083.8, 86.27950292872967, 11.11507200384019},
+				        {"07 Jul", 1957.3, 81.12818072880519, 9.162318183895533},
+				        {"08 Ago", 1881.2, 78.17280561880827, 6.646149107291985},
+				        {"09 Sep", 1798.9125, 74.84848000970202, 7.446738994708486},
+				        {"10 Oct", 2155.85, 89.6698313760468, 6.880527460465835},
+				        {"11 Nov", 2182.2875, 90.26110003273699, 16.738132832329207},
+				        {"12 Dic", 2686.7875, 111.23248282090229, 16.310306802093276}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Mes", type text}, {"Media GWh", type number}, {"Indice", type number}, {"CV pct", type number}}, "en-US")
+				in
+				    Typed
+

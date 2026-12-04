@@ -1,0 +1,31 @@
+table Modelo
+	lineageTag: 6b363903-d6bf-40c4-86cd-11fd5308cfad
+
+	column Nombre
+		dataType: string
+		lineageTag: 2e4ebea4-5291-46fd-9ae6-a0e6ec5bb7b1
+		summarizeBy: none
+		sourceColumn: Nombre
+
+	column Familia
+		dataType: string
+		lineageTag: fea180e9-d358-4c51-b2db-2ee852603903
+		summarizeBy: none
+		sourceColumn: Familia
+
+	partition Modelo = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Nombre" = nullable text, #"Familia" = nullable text], {
+				        {"Ridge", "ML"},
+				        {"Media estacional", "Baseline"},
+				        {"Random Forest", "ML"},
+				        {"Gradient Boosting", "ML"},
+				        {"Ingenuo estacional", "Baseline"},
+				        {"Persistencia", "Baseline"}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Nombre", type text}, {"Familia", type text}}, "en-US")
+				in
+				    Typed
+

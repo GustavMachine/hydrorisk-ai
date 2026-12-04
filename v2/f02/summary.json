@@ -1,0 +1,16 @@
+{
+  "eligible": 66,
+  "critical": 6,
+  "episodes": 4,
+  "worst": {
+    "date": "2020-11-01 00:00:00",
+    "generation_gwh": 1807.7,
+    "reference_gwh": 2390.55,
+    "deviation_pct": -24.38141850201837
+  },
+  "largest_mom": {
+    "date": "2023-06-01 00:00:00",
+    "mom_pct": -27.744718239546305
+  },
+  "max_episode": 2
+}

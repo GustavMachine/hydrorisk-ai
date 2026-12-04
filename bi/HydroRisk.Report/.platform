@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "HydroRisk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "67f0dd35-8be1-55b8-a48e-6516390acace"
+  }
+}

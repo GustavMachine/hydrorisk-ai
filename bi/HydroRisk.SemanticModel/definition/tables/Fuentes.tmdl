@@ -1,0 +1,41 @@
+table Fuentes
+	lineageTag: 7a39ba33-c0d4-4b44-a286-2e26fe1edb84
+
+	column ID
+		dataType: string
+		lineageTag: 0e7c4435-5bdd-4fe6-9d7e-ede37d67a24b
+		summarizeBy: none
+		sourceColumn: ID
+
+	column Periodo
+		dataType: string
+		lineageTag: 473a0e11-0838-4777-b492-ba054a40a88d
+		summarizeBy: none
+		sourceColumn: Periodo
+
+	column 'Fuente primaria'
+		dataType: string
+		lineageTag: 0e3cab76-20c8-4d6b-b529-257ce33e978a
+		summarizeBy: none
+		sourceColumn: Fuente primaria
+
+	column URL
+		dataType: string
+		lineageTag: fc6403bc-e32b-438b-bf77-618fd84730e8
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: URL
+
+	partition Fuentes = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"ID" = nullable text, #"Periodo" = nullable text, #"Fuente primaria" = nullable text, #"URL" = nullable text], {
+				        {"INEI1767", "2016–2017", "INEI / MINEM", "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1767/libro.pdf#page=124"},
+				        {"INEI1883", "2018–2021", "INEI / MINEM", "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1883/libro.pdf#page=126"},
+				        {"INEI2023", "2022–2024-06", "INEI / MINEM", "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2023/libro.pdf#page=124"}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"ID", type text}, {"Periodo", type text}, {"Fuente primaria", type text}, {"URL", type text}}, "en-US")
+				in
+				    Typed
+

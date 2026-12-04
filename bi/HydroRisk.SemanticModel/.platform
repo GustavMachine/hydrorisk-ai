@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "HydroRisk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f0d229bb-3e1a-5415-989c-f59bf3a7cd0c"
+  }
+}

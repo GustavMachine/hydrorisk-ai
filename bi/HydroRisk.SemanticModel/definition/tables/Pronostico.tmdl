@@ -1,0 +1,85 @@
+table Pronostico
+	lineageTag: c9b9988d-538c-4440-97c1-8645ac14f3f0
+
+	measure 'Pronóstico central GWh' = MAX(Pronostico[Central])
+		formatString: #,0.0
+		lineageTag: b4a4bfe5-5873-4d9c-a048-e8f5ab64e6e3
+
+	measure 'Pronóstico inferior GWh' = MAX(Pronostico[Inferior])
+		formatString: #,0.0
+		lineageTag: 6988fe2f-73f8-4d63-9771-5b0758408f39
+
+	measure 'Pronóstico superior GWh' = MAX(Pronostico[Superior])
+		formatString: #,0.0
+		lineageTag: 1540e86f-e936-4a67-91c0-dbfecae8e52d
+
+	measure 'Referencia aplicada GWh' = SELECTEDVALUE(Referencia[Referencia GWh],2200)
+		formatString: #,0.0
+		lineageTag: a47a353c-f89d-49c0-96cb-bcbec7d11534
+
+	measure 'Precio aplicado PEN MWh' = SELECTEDVALUE(Precio[Precio PEN por MWh],180)
+		formatString: "S/ "#,0
+		lineageTag: 80c0f606-8dba-4ff1-a2d9-84bbbd20cf5f
+
+	measure 'Participación aplicada' = SELECTEDVALUE('Participación'[Participación %],0.01)
+		formatString: 0.0%
+		lineageTag: 3427fb71-21f3-47c1-b5e2-b0e623b35a03
+
+	measure 'Generación escenario GWh' = SWITCH(SELECTEDVALUE(Escenario[Escenario],"Central"),"Inferior",[Pronóstico inferior GWh],"Superior",[Pronóstico superior GWh],[Pronóstico central GWh])
+		formatString: #,0.0
+		lineageTag: 3a054649-ab4a-4ce0-ad10-6d7e1958e016
+
+	measure 'Déficit escenario MWh' = MAX(0,[Referencia aplicada GWh]-[Generación escenario GWh])*1000*[Participación aplicada]
+		formatString: #,0.0
+		lineageTag: 162a9662-a17b-45e5-a07e-8eb204a3aad3
+
+	measure 'Exposición escenario PEN' = [Déficit escenario MWh]*[Precio aplicado PEN MWh]
+		formatString: "S/ "#,0
+		lineageTag: c8456d6b-901e-4adc-a655-1b3bc969e34b
+
+	measure 'Exposición extremo inferior PEN' = MAX(0,[Referencia aplicada GWh]-[Pronóstico inferior GWh])*1000*[Participación aplicada]*[Precio aplicado PEN MWh]
+		formatString: "S/ "#,0
+		lineageTag: ca3fee18-0692-4cb2-bfac-1325c6090d78
+
+	measure 'Exposición extremo superior PEN' = MAX(0,[Referencia aplicada GWh]-[Pronóstico superior GWh])*1000*[Participación aplicada]*[Precio aplicado PEN MWh]
+		formatString: "S/ "#,0
+		lineageTag: 6f1926e5-a9c8-4d81-be12-ab3f62c30cd5
+
+	column Periodo
+		dataType: string
+		lineageTag: 98519871-2800-43f2-a041-2966f90de0ac
+		summarizeBy: none
+		sourceColumn: Periodo
+
+	column Central
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 9e2309e8-5798-41e5-afc0-d483346e0aa4
+		summarizeBy: none
+		sourceColumn: Central
+
+	column Inferior
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b5433856-934d-4f44-be6e-94060f69b057
+		summarizeBy: none
+		sourceColumn: Inferior
+
+	column Superior
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 5d2ba046-24b7-4050-a336-632beb11e5e6
+		summarizeBy: none
+		sourceColumn: Superior
+
+	partition Pronostico = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Periodo" = nullable text, #"Central" = nullable number, #"Inferior" = nullable number, #"Superior" = nullable number], {
+				        {"2024-07", 1907.5853484694467, 1348.9106265499568, 2466.2600703889366}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Periodo", type text}, {"Central", type number}, {"Inferior", type number}, {"Superior", type number}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,22 @@
+table Escenario
+	lineageTag: a0964f28-777d-46d4-b27e-4976569a252f
+
+	column Escenario
+		dataType: string
+		lineageTag: e51afd37-07b3-4de8-b596-75c9b2cff337
+		summarizeBy: none
+		sourceColumn: Escenario
+
+	partition Escenario = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Escenario" = nullable text], {
+				        {"Inferior"},
+				        {"Central"},
+				        {"Superior"}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Escenario", type text}}, "en-US")
+				in
+				    Typed
+

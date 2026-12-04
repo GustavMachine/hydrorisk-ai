@@ -1,0 +1,25 @@
+{
+  "pages": 9,
+  "visuals": 73,
+  "tables": 18,
+  "measures": 49,
+  "relationships": 8,
+  "history_rows": 102,
+  "benchmark_rows": 396,
+  "test_rows": 18,
+  "checks": [
+    "Unique visual IDs",
+    "Visual bounds and non-overlap",
+    "Projection table/column/measure existence",
+    "Relationship endpoints",
+    "History and test row counts",
+    "Unique benchmark month/model pairs",
+    "Test MAE reconciled with original output"
+  ],
+  "not_verified": [
+    "Microsoft JSON schema validation (CLI unavailable offline)",
+    "Power BI Desktop open/refresh/render",
+    "DAX runtime execution",
+    "Power BI service deployment"
+  ]
+}

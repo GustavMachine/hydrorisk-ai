@@ -1,0 +1,7 @@
+{
+  "reference_gwh": 2200,
+  "share": 0.01,
+  "shortage_pen_per_mwh": 180,
+  "excess_pen_per_mwh": 60,
+  "scope": "hypothetical incremental mismatch penalties; not observed costs or savings"
+}

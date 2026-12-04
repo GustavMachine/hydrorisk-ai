@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "audit",
+  "position": {
+    "x": 24,
+    "y": 572,
+    "z": 7000,
+    "height": 204,
+    "width": 1392,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervalos"
+                    }
+                  },
+                  "Property": "Periodo"
+                }
+              },
+              "queryRef": "Intervalos.Periodo",
+              "nativeQueryRef": "Periodo",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervalos"
+                    }
+                  },
+                  "Property": "Real"
+                }
+              },
+              "queryRef": "Intervalos.Real",
+              "nativeQueryRef": "Real",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervalos"
+                    }
+                  },
+                  "Property": "Predicción"
+                }
+              },
+              "queryRef": "Intervalos.Predicción",
+              "nativeQueryRef": "Predicción",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervalos"
+                    }
+                  },
+                  "Property": "Límite inferior"
+                }
+              },
+              "queryRef": "Intervalos.Límite inferior",
+              "nativeQueryRef": "Límite inferior",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervalos"
+                    }
+                  },
+                  "Property": "Límite superior"
+                }
+              },
+              "queryRef": "Intervalos.Límite superior",
+              "nativeQueryRef": "Límite superior",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervalos"
+                    }
+                  },
+                  "Property": "Cubierto"
+                }
+              },
+              "queryRef": "Intervalos.Cubierto",
+              "nativeQueryRef": "Cubierto",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Observaciones de prueba | calibración previa 2022, sin garantía futura'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173B58'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

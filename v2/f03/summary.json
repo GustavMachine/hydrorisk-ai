@@ -1,0 +1,6 @@
+{
+  "winner": "ridge",
+  "baseline": "seasonal_naive",
+  "threshold": 0.15,
+  "radius_gwh": 558.6747219194899
+}

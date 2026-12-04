@@ -1,0 +1,2 @@
+winner,baseline,observations,start,end,next_date,prediction_gwh,lower_gwh,upper_gwh,interval_nominal,interval_radius_gwh,test_coverage,test_mae_gwh,baseline_mae_gwh,mae_improvement_pct,selection_start,selection_end,calibration_start,calibration_end,test_start,test_end,test_n
+ridge,seasonal_naive,102,2016-01-01,2024-06-01,2024-07-01,1907.5853484694467,1348.9106265499568,2466.2600703889366,0.8,558.6747219194899,0.8888888888888888,191.1135366090578,312.83888888888885,38.9099170861281,2019-01-01,2021-12-01,2022-01-01,2022-12-01,2023-01-01,2024-06-01,18

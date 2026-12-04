@@ -1,0 +1,23 @@
+test_annual_reconciliation (test_eda.TestEDA.test_annual_reconciliation) ... ok
+test_balanced_seasonality (test_eda.TestEDA.test_balanced_seasonality) ... ok
+test_count (test_eda.TestEDA.test_count) ... ok
+test_gap_rejected (test_eda.TestEDA.test_gap_rejected) ... ok
+test_h1 (test_eda.TestEDA.test_h1) ... ok
+test_normalized_profile (test_eda.TestEDA.test_normalized_profile) ... ok
+test_partial_year (test_eda.TestEDA.test_partial_year) ... ok
+test_rolling_window (test_eda.TestEDA.test_rolling_window) ... ok
+test_sql_parity (test_eda.TestEDA.test_sql_parity) ... ok
+test_duplicates_rejected (test_forecast.Tests.test_duplicates_rejected) ... ok
+test_exposure (test_forecast.Tests.test_exposure) ... ok
+test_gap_rejected (test_forecast.Tests.test_gap_rejected) ... ok
+test_interval (test_forecast.Tests.test_interval) ... ok
+test_lags (test_forecast.Tests.test_lags) ... ok
+test_metrics (test_forecast.Tests.test_metrics) ... ok
+test_real_dataset (test_forecast.Tests.test_real_dataset) ... ok
+test_seasonal (test_forecast.Tests.test_seasonal) ... ok
+test_temporal_split_and_outputs (test_forecast.Tests.test_temporal_split_and_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.152s
+
+OK

@@ -1,0 +1,32 @@
+relationship 5e370ffb-9475-5d8a-bcd6-b56052686f48
+	fromColumn: Historial.Periodo
+	toColumn: Calendario.Periodo
+
+relationship be7db1b6-a7bd-5953-91bd-f34d97279e50
+	fromColumn: Benchmark.Periodo
+	toColumn: Calendario.Periodo
+
+relationship 1393f0a3-6b67-5fe2-a296-f0cc9af377db
+	fromColumn: Benchmark.Modelo
+	toColumn: Modelo.Nombre
+
+relationship 542f98aa-e1cc-5b1d-b661-f59d86e45b54
+	fromColumn: Benchmark.Fase
+	toColumn: Fase.Fase
+
+relationship 94a6d9fb-4d97-5076-b3c4-c723da060eca
+	fromColumn: Intervalos.Periodo
+	toColumn: Calendario.Periodo
+
+relationship efd98351-b125-556b-8b1f-93c1ead1ad64
+	fromColumn: Historial.Fuente
+	toColumn: Fuentes.ID
+
+relationship 787b2eac-929b-51f6-ab85-4017842e9e27
+	fromColumn: Riesgos.Periodo
+	toColumn: Calendario.Periodo
+
+relationship cb991741-9b64-5fc9-8952-5a1e5b577caa
+	fromColumn: Politicas.Periodo
+	toColumn: Calendario.Periodo
+

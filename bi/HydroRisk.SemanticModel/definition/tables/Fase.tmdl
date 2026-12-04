@@ -1,0 +1,22 @@
+table Fase
+	lineageTag: 6ae1f485-01ed-4844-a42d-80fb1b9f306c
+
+	column Fase
+		dataType: string
+		lineageTag: bd52d2bc-5584-4c47-afd6-387ffc9b9853
+		summarizeBy: none
+		sourceColumn: Fase
+
+	partition Fase = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Fase" = nullable text], {
+				        {"01 Selección"},
+				        {"02 Calibración"},
+				        {"03 Prueba"}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Fase", type text}}, "en-US")
+				in
+				    Typed
+

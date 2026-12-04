@@ -1,0 +1,99 @@
+table Intervalos
+	lineageTag: fc7b74e7-53ee-47b4-ab7b-fbedb0748e07
+
+	measure 'Cobertura observada' = AVERAGE(Intervalos[Cubierto])
+		formatString: 0.0%
+		lineageTag: a872c311-439e-4f9c-937a-d3b7f339546c
+
+	measure 'Observaciones test' = COUNTROWS(Intervalos)
+		formatString: #,0
+		lineageTag: 86438b86-d64c-4456-a629-453a4e89ca99
+
+	measure 'Fuera del intervalo' = COUNTROWS(Intervalos)-SUM(Intervalos[Cubierto])
+		formatString: #,0
+		lineageTag: 6d1893e7-d9dc-4714-8832-fb6ba569e0b7
+
+	measure 'Real test GWh' = AVERAGE(Intervalos[Real])
+		formatString: #,0.0
+		lineageTag: fe8e8ebc-9bdd-48c2-89c1-35e6a8d86734
+
+	measure 'Predicción test GWh' = AVERAGE(Intervalos[Predicción])
+		formatString: #,0.0
+		lineageTag: 737cb8e2-c376-4105-8883-1574aa0ff166
+
+	measure 'Inferior test GWh' = AVERAGE(Intervalos[Límite inferior])
+		formatString: #,0.0
+		lineageTag: b22cdc82-a1a7-4b68-bbd5-78beb52c5adf
+
+	measure 'Superior test GWh' = AVERAGE(Intervalos[Límite superior])
+		formatString: #,0.0
+		lineageTag: e1bd6d67-7e79-4a7a-a3ff-8428a5264b54
+
+	column Periodo
+		dataType: string
+		lineageTag: d836f349-a12f-45bd-b5e0-5e1d4f6c33af
+		summarizeBy: none
+		sourceColumn: Periodo
+
+	column Real
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 8e601982-5c82-4d89-887c-4be037df554f
+		summarizeBy: none
+		sourceColumn: Real
+
+	column Predicción
+		dataType: double
+		formatString: #,0.0
+		lineageTag: ccc151bc-be3f-4b13-8f3e-0fc4296feef1
+		summarizeBy: none
+		sourceColumn: Predicción
+
+	column 'Límite inferior'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 609771f7-8e4b-4c43-8d95-76b5e63364a9
+		summarizeBy: none
+		sourceColumn: Límite inferior
+
+	column 'Límite superior'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 1d2db13d-9fdb-4f72-8239-4e5c9a1898f0
+		summarizeBy: none
+		sourceColumn: Límite superior
+
+	column Cubierto
+		dataType: int64
+		lineageTag: 5a9a8a09-7ddd-48cd-8fd2-15c8714dd7b5
+		summarizeBy: none
+		sourceColumn: Cubierto
+
+	partition Intervalos = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Periodo" = nullable text, #"Real" = nullable number, #"Predicción" = nullable number, #"Límite inferior" = nullable number, #"Límite superior" = nullable number, #"Cubierto" = nullable number], {
+				        {"2023-01", 2848.6, 2794.857851985438, 2236.1831300659483, 3353.532573904928, 1},
+				        {"2023-02", 2988.2, 2989.189482139677, 2430.514760220187, 3547.8642040591667, 1},
+				        {"2023-03", 2892.0, 3056.4936645630764, 2497.8189426435865, 3615.1683864825663, 1},
+				        {"2023-04", 2968.4, 2940.727266269538, 2382.0525443500483, 3499.401988189028, 1},
+				        {"2023-05", 2503.9, 2776.6219313718384, 2217.9472094523485, 3335.2966532913283, 1},
+				        {"2023-06", 1809.2, 2368.93452057321, 1810.2597986537203, 2927.6092424927, 0},
+				        {"2023-07", 1725.5, 1961.6611983476316, 1402.9864764281417, 2520.3359202671218, 1},
+				        {"2023-08", 1707.7, 1886.7810142442227, 1328.1062923247327, 2445.4557361637126, 1},
+				        {"2023-09", 1552.3, 1861.0049993617465, 1302.3302774422566, 2419.679721281236, 1},
+				        {"2023-10", 2040.9, 1914.5810523561238, 1355.9063304366339, 2473.2557742756135, 1},
+				        {"2023-11", 2260.8, 2234.9699515790794, 1676.2952296595895, 2793.6446734985693, 1},
+				        {"2023-12", 3210.9, 2529.744827405895, 1971.0701054864053, 3088.419549325385, 0},
+				        {"2024-01", 3349.1, 3118.3809655258233, 2559.7062436063334, 3677.055687445313, 1},
+				        {"2024-02", 3074.8, 3188.8353798430485, 2630.1606579235586, 3747.5101017625384, 1},
+				        {"2024-03", 3170.0, 3100.8668067192816, 2542.1920847997917, 3659.5415286387715, 1},
+				        {"2024-04", 3304.6, 2974.381109953744, 2415.706388034254, 3533.0558318732337, 1},
+				        {"2024-05", 2745.8, 2736.8297455721367, 2178.155023652647, 3295.5044674916267, 1},
+				        {"2024-06", 2119.9, 2170.2610458856493, 1611.5863239661594, 2728.935767805139, 1}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Periodo", type text}, {"Real", type number}, {"Predicción", type number}, {"Límite inferior", type number}, {"Límite superior", type number}, {"Cubierto", Int64.Type}}, "en-US")
+				in
+				    Typed
+

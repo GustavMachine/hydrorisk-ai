@@ -1,0 +1,23 @@
+table Umbral
+	lineageTag: 92218317-ed90-4de4-bd77-422d05cc2bad
+
+	column Porcentaje
+		dataType: int64
+		lineageTag: 2284b75d-c9ff-4904-b171-0f27b29e2ca8
+		summarizeBy: none
+		sourceColumn: Porcentaje
+
+	partition Umbral = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Porcentaje" = nullable number], {
+				        {10},
+				        {15},
+				        {20},
+				        {25}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Porcentaje", Int64.Type}}, "en-US")
+				in
+				    Typed
+

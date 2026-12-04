@@ -1,0 +1,167 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "band",
+  "position": {
+    "x": 24,
+    "y": 236,
+    "z": 6000,
+    "height": 320,
+    "width": 1392,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervalos"
+                    }
+                  },
+                  "Property": "Periodo"
+                }
+              },
+              "queryRef": "Intervalos.Periodo",
+              "nativeQueryRef": "Periodo",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervalos"
+                    }
+                  },
+                  "Property": "Real test GWh"
+                }
+              },
+              "queryRef": "Intervalos.Real test GWh",
+              "nativeQueryRef": "Real test GWh",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervalos"
+                    }
+                  },
+                  "Property": "Predicción test GWh"
+                }
+              },
+              "queryRef": "Intervalos.Predicción test GWh",
+              "nativeQueryRef": "Predicción test GWh",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervalos"
+                    }
+                  },
+                  "Property": "Inferior test GWh"
+                }
+              },
+              "queryRef": "Intervalos.Inferior test GWh",
+              "nativeQueryRef": "Inferior test GWh",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervalos"
+                    }
+                  },
+                  "Property": "Superior test GWh"
+                }
+              },
+              "queryRef": "Intervalos.Superior test GWh",
+              "nativeQueryRef": "Superior test GWh",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Intervalos"
+                  }
+                },
+                "Property": "Periodo"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ridge: real, predicción y límites empíricos | GWh'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173B58'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

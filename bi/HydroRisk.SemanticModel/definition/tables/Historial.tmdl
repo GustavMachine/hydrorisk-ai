@@ -1,0 +1,171 @@
+table Historial
+	lineageTag: a481d289-13d4-4017-a142-ec607b9a051c
+
+	measure 'Generación GWh' = SUM(Historial[GWh])
+		formatString: #,0.0
+		lineageTag: 838bce3e-b54f-440b-8b45-66b18d7013b7
+
+	measure 'Promedio mensual GWh' = AVERAGE(Historial[GWh])
+		formatString: #,0.0
+		lineageTag: 4b772085-0ed6-46b9-b25a-48edeef53804
+
+	measure 'Meses observados' = COUNTROWS(Historial)
+		formatString: #,0
+		lineageTag: d1765e16-4618-4cc9-aea6-d88c6d1573be
+
+	measure 'Variación interanual' = VAR P = SUM(Historial[GWh año previo]) VAR A = SUMX(FILTER(Historial, NOT ISBLANK(Historial[GWh año previo])), Historial[GWh]) RETURN DIVIDE(A-P,P)
+		formatString: 0.0%
+		lineageTag: 3b0bece1-6430-4555-b9aa-4e0abcaf9b7b
+
+	measure 'Generación año previo GWh' = SUM(Historial[GWh año previo])
+		formatString: #,0.0
+		lineageTag: 015e5a0b-5937-4e3d-a77f-af4c38d34822
+
+	measure 'Meses provisionales' = COALESCE(CALCULATE(COUNTROWS(Historial), Historial[Estado] = "Provisional"),0)
+		formatString: #,0
+		lineageTag: e722ae12-eeff-4dbf-9232-5d3c315c5e5b
+
+	column Periodo
+		dataType: string
+		lineageTag: ed106f7f-2b29-41a1-98d5-832ff75d4cfe
+		summarizeBy: none
+		sourceColumn: Periodo
+
+	column GWh
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 7f4e8fe2-c7b3-4275-8a9a-d546585931a1
+		summarizeBy: none
+		sourceColumn: GWh
+
+	column 'GWh año previo'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 8a76533e-43e3-48b6-b624-0dde3dc31b7a
+		summarizeBy: none
+		sourceColumn: GWh año previo
+
+	column Fuente
+		dataType: string
+		lineageTag: 29fddf7d-0d76-4e22-ac23-f5b3a86dec72
+		summarizeBy: none
+		sourceColumn: Fuente
+
+	column Estado
+		dataType: string
+		lineageTag: 1f757826-058f-48e6-911a-df01ff6c225c
+		summarizeBy: none
+		sourceColumn: Estado
+
+	partition Historial = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Periodo" = nullable text, #"GWh" = nullable number, #"GWh año previo" = nullable number, #"Fuente" = nullable text, #"Estado" = nullable text], {
+				        {"2016-01", 2234.2, null, "INEI1767", "Sin marca provisional"},
+				        {"2016-02", 2252.0, null, "INEI1767", "Sin marca provisional"},
+				        {"2016-03", 2474.8, null, "INEI1767", "Sin marca provisional"},
+				        {"2016-04", 2326.6, null, "INEI1767", "Sin marca provisional"},
+				        {"2016-05", 1868.2, null, "INEI1767", "Sin marca provisional"},
+				        {"2016-06", 1630.5, null, "INEI1767", "Sin marca provisional"},
+				        {"2016-07", 1634.1, null, "INEI1767", "Sin marca provisional"},
+				        {"2016-08", 1704.0, null, "INEI1767", "Sin marca provisional"},
+				        {"2016-09", 1690.9, null, "INEI1767", "Sin marca provisional"},
+				        {"2016-10", 2008.6, null, "INEI1767", "Sin marca provisional"},
+				        {"2016-11", 1698.7, null, "INEI1767", "Sin marca provisional"},
+				        {"2016-12", 2129.9, null, "INEI1767", "Sin marca provisional"},
+				        {"2017-01", 2925.7, 2234.2, "INEI1767", "Sin marca provisional"},
+				        {"2017-02", 2652.7, 2252.0, "INEI1767", "Sin marca provisional"},
+				        {"2017-03", 2560.8, 2474.8, "INEI1767", "Sin marca provisional"},
+				        {"2017-04", 2627.9, 2326.6, "INEI1767", "Sin marca provisional"},
+				        {"2017-05", 2752.8, 1868.2, "INEI1767", "Sin marca provisional"},
+				        {"2017-06", 2222.8, 1630.5, "INEI1767", "Sin marca provisional"},
+				        {"2017-07", 1954.0, 1634.1, "INEI1767", "Sin marca provisional"},
+				        {"2017-08", 1805.2, 1704.0, "INEI1767", "Sin marca provisional"},
+				        {"2017-09", 1895.0, 1690.9, "INEI1767", "Sin marca provisional"},
+				        {"2017-10", 2210.9, 2008.6, "INEI1767", "Sin marca provisional"},
+				        {"2017-11", 2218.5, 1698.7, "INEI1767", "Sin marca provisional"},
+				        {"2017-12", 2573.8, 2129.9, "INEI1767", "Sin marca provisional"},
+				        {"2018-01", 2997.0, 2925.7, "INEI1883", "Sin marca provisional"},
+				        {"2018-02", 2823.9, 2652.7, "INEI1883", "Sin marca provisional"},
+				        {"2018-03", 2928.8, 2560.8, "INEI1883", "Sin marca provisional"},
+				        {"2018-04", 3076.0, 2627.9, "INEI1883", "Sin marca provisional"},
+				        {"2018-05", 2695.7, 2752.8, "INEI1883", "Sin marca provisional"},
+				        {"2018-06", 2165.2, 2222.8, "INEI1883", "Sin marca provisional"},
+				        {"2018-07", 2044.4, 1954.0, "INEI1883", "Sin marca provisional"},
+				        {"2018-08", 2017.0, 1805.2, "INEI1883", "Sin marca provisional"},
+				        {"2018-09", 1699.5, 1895.0, "INEI1883", "Sin marca provisional"},
+				        {"2018-10", 2417.9, 2210.9, "INEI1883", "Sin marca provisional"},
+				        {"2018-11", 2639.1, 2218.5, "INEI1883", "Sin marca provisional"},
+				        {"2018-12", 2481.9, 2573.8, "INEI1883", "Sin marca provisional"},
+				        {"2019-01", 2831.5, 2997.0, "INEI1883", "Provisional"},
+				        {"2019-02", 2875.3, 2823.9, "INEI1883", "Provisional"},
+				        {"2019-03", 3091.4, 2928.8, "INEI1883", "Provisional"},
+				        {"2019-04", 3120.6, 3076.0, "INEI1883", "Provisional"},
+				        {"2019-05", 2835.7, 2695.7, "INEI1883", "Provisional"},
+				        {"2019-06", 2171.2, 2165.2, "INEI1883", "Provisional"},
+				        {"2019-07", 2116.9, 2044.4, "INEI1883", "Provisional"},
+				        {"2019-08", 1935.9, 2017.0, "INEI1883", "Provisional"},
+				        {"2019-09", 1859.4, 1699.5, "INEI1883", "Provisional"},
+				        {"2019-10", 2169.5, 2417.9, "INEI1883", "Provisional"},
+				        {"2019-11", 2562.6, 2639.1, "INEI1883", "Provisional"},
+				        {"2019-12", 3197.4, 2481.9, "INEI1883", "Provisional"},
+				        {"2020-01", 3279.0, 2831.5, "INEI1883", "Provisional"},
+				        {"2020-02", 3086.1, 2875.3, "INEI1883", "Provisional"},
+				        {"2020-03", 3170.0, 3091.4, "INEI1883", "Provisional"},
+				        {"2020-04", 2776.3, 3120.6, "INEI1883", "Provisional"},
+				        {"2020-05", 2791.0, 2835.7, "INEI1883", "Provisional"},
+				        {"2020-06", 2199.4, 2171.2, "INEI1883", "Provisional"},
+				        {"2020-07", 2086.2, 2116.9, "INEI1883", "Provisional"},
+				        {"2020-08", 1944.4, 1935.9, "INEI1883", "Provisional"},
+				        {"2020-09", 1874.2, 1859.4, "INEI1883", "Provisional"},
+				        {"2020-10", 2090.9, 2169.5, "INEI1883", "Provisional"},
+				        {"2020-11", 1807.7, 2562.6, "INEI1883", "Provisional"},
+				        {"2020-12", 2792.6, 3197.4, "INEI1883", "Provisional"},
+				        {"2021-01", 3377.4, 3279.0, "INEI1883", "Provisional"},
+				        {"2021-02", 2957.7, 3086.1, "INEI1883", "Provisional"},
+				        {"2021-03", 3212.4, 3170.0, "INEI1883", "Provisional"},
+				        {"2021-04", 3210.7, 2776.3, "INEI1883", "Provisional"},
+				        {"2021-05", 2660.2, 2791.0, "INEI1883", "Provisional"},
+				        {"2021-06", 2210.3, 2199.4, "INEI1883", "Provisional"},
+				        {"2021-07", 2065.4, 2086.2, "INEI1883", "Provisional"},
+				        {"2021-08", 1938.1, 1944.4, "INEI1883", "Provisional"},
+				        {"2021-09", 1912.2, 1874.2, "INEI1883", "Provisional"},
+				        {"2021-10", 2300.7, 2090.9, "INEI1883", "Provisional"},
+				        {"2021-11", 2447.4, 1807.7, "INEI1883", "Provisional"},
+				        {"2021-12", 2999.7, 2792.6, "INEI1883", "Provisional"},
+				        {"2022-01", 2960.4, 3377.4, "INEI2023", "Sin marca provisional"},
+				        {"2022-02", 2950.1, 2957.7, "INEI2023", "Sin marca provisional"},
+				        {"2022-03", 3265.3, 3212.4, "INEI2023", "Sin marca provisional"},
+				        {"2022-04", 3164.4, 3210.7, "INEI2023", "Sin marca provisional"},
+				        {"2022-05", 2684.2, 2660.2, "INEI2023", "Sin marca provisional"},
+				        {"2022-06", 2261.8, 2210.3, "INEI2023", "Sin marca provisional"},
+				        {"2022-07", 2031.9, 2065.4, "INEI2023", "Sin marca provisional"},
+				        {"2022-08", 1997.3, 1938.1, "INEI2023", "Sin marca provisional"},
+				        {"2022-09", 1907.8, 1912.2, "INEI2023", "Sin marca provisional"},
+				        {"2022-10", 2007.4, 2300.7, "INEI2023", "Sin marca provisional"},
+				        {"2022-11", 1823.5, 2447.4, "INEI2023", "Sin marca provisional"},
+				        {"2022-12", 2108.1, 2999.7, "INEI2023", "Sin marca provisional"},
+				        {"2023-01", 2848.6, 2960.4, "INEI2023", "Sin marca provisional"},
+				        {"2023-02", 2988.2, 2950.1, "INEI2023", "Sin marca provisional"},
+				        {"2023-03", 2892.0, 3265.3, "INEI2023", "Sin marca provisional"},
+				        {"2023-04", 2968.4, 3164.4, "INEI2023", "Sin marca provisional"},
+				        {"2023-05", 2503.9, 2684.2, "INEI2023", "Sin marca provisional"},
+				        {"2023-06", 1809.2, 2261.8, "INEI2023", "Sin marca provisional"},
+				        {"2023-07", 1725.5, 2031.9, "INEI2023", "Sin marca provisional"},
+				        {"2023-08", 1707.7, 1997.3, "INEI2023", "Sin marca provisional"},
+				        {"2023-09", 1552.3, 1907.8, "INEI2023", "Sin marca provisional"},
+				        {"2023-10", 2040.9, 2007.4, "INEI2023", "Sin marca provisional"},
+				        {"2023-11", 2260.8, 1823.5, "INEI2023", "Sin marca provisional"},
+				        {"2023-12", 3210.9, 2108.1, "INEI2023", "Sin marca provisional"},
+				        {"2024-01", 3349.1, 2848.6, "INEI2023", "Sin marca provisional"},
+				        {"2024-02", 3074.8, 2988.2, "INEI2023", "Sin marca provisional"},
+				        {"2024-03", 3170.0, 2892.0, "INEI2023", "Sin marca provisional"},
+				        {"2024-04", 3304.6, 2968.4, "INEI2023", "Sin marca provisional"},
+				        {"2024-05", 2745.8, 2503.9, "INEI2023", "Sin marca provisional"},
+				        {"2024-06", 2119.9, 1809.2, "INEI2023", "Sin marca provisional"}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Periodo", type text}, {"GWh", type number}, {"GWh año previo", type number}, {"Fuente", type text}, {"Estado", type text}}, "en-US")
+				in
+				    Typed
+

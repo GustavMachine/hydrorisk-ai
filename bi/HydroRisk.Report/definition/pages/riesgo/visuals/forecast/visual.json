@@ -1,0 +1,191 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "forecast",
+  "position": {
+    "x": 24,
+    "y": 582,
+    "z": 12000,
+    "height": 194,
+    "width": 1392,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronostico"
+                    }
+                  },
+                  "Property": "Periodo"
+                }
+              },
+              "queryRef": "Pronostico.Periodo",
+              "nativeQueryRef": "Periodo",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronostico"
+                    }
+                  },
+                  "Property": "Pronóstico inferior GWh"
+                }
+              },
+              "queryRef": "Pronostico.Pronóstico inferior GWh",
+              "nativeQueryRef": "Pronóstico inferior GWh",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronostico"
+                    }
+                  },
+                  "Property": "Pronóstico central GWh"
+                }
+              },
+              "queryRef": "Pronostico.Pronóstico central GWh",
+              "nativeQueryRef": "Pronóstico central GWh",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronostico"
+                    }
+                  },
+                  "Property": "Pronóstico superior GWh"
+                }
+              },
+              "queryRef": "Pronostico.Pronóstico superior GWh",
+              "nativeQueryRef": "Pronóstico superior GWh",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pronóstico retrospectivo (julio 2024), no actual ni de Volcan'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173B58'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e0910a7276e524ad3eb7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pronostico"
+              }
+            },
+            "Property": "Periodo"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5ea16070e96abdf22382",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pronostico"
+              }
+            },
+            "Property": "Pronóstico inferior GWh"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d6797e599fc538995087",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pronostico"
+              }
+            },
+            "Property": "Pronóstico central GWh"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ca5e8c1a2694695da9a3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pronostico"
+              }
+            },
+            "Property": "Pronóstico superior GWh"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

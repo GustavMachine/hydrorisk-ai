@@ -1,0 +1,44 @@
+table Exceso
+	lineageTag: 57f82b81-fcdc-4ca2-a5be-1271084c877d
+
+	column 'Precio exceso'
+		dataType: int64
+		lineageTag: e02b84ae-1848-4c9b-9864-bf83f8896093
+		summarizeBy: none
+		sourceColumn: Precio exceso
+
+	partition Exceso = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Precio exceso" = nullable number], {
+				        {10},
+				        {20},
+				        {30},
+				        {40},
+				        {50},
+				        {60},
+				        {70},
+				        {80},
+				        {90},
+				        {100},
+				        {110},
+				        {120},
+				        {130},
+				        {140},
+				        {150},
+				        {160},
+				        {170},
+				        {180},
+				        {190},
+				        {200},
+				        {210},
+				        {220},
+				        {230},
+				        {240},
+				        {250}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Precio exceso", Int64.Type}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,40 @@
+table Participación
+	lineageTag: cdeb9782-90c9-4fd1-8c87-88effc880cea
+
+	column 'Participación %'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 111d12f1-29ea-4359-8895-48dd8051c947
+		summarizeBy: none
+		sourceColumn: Participación %
+
+	partition Participación = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Participación %" = nullable number], {
+				        {0.01},
+				        {0.02},
+				        {0.03},
+				        {0.04},
+				        {0.05},
+				        {0.06},
+				        {0.07},
+				        {0.08},
+				        {0.09},
+				        {0.1},
+				        {0.11},
+				        {0.12},
+				        {0.13},
+				        {0.14},
+				        {0.15},
+				        {0.16},
+				        {0.17},
+				        {0.18},
+				        {0.19},
+				        {0.2}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Participación %", type number}}, "en-US")
+				in
+				    Typed
+

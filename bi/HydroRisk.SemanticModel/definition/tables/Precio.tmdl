@@ -1,0 +1,44 @@
+table Precio
+	lineageTag: 495df29e-90b7-48d1-943b-4496220e800c
+
+	column 'Precio PEN por MWh'
+		dataType: int64
+		lineageTag: eef0ce65-31e6-4642-badd-2c2ef4f605be
+		summarizeBy: none
+		sourceColumn: Precio PEN por MWh
+
+	partition Precio = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Precio PEN por MWh" = nullable number], {
+				        {20},
+				        {40},
+				        {60},
+				        {80},
+				        {100},
+				        {120},
+				        {140},
+				        {160},
+				        {180},
+				        {200},
+				        {220},
+				        {240},
+				        {260},
+				        {280},
+				        {300},
+				        {320},
+				        {340},
+				        {360},
+				        {380},
+				        {400},
+				        {420},
+				        {440},
+				        {460},
+				        {480},
+				        {500}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Precio PEN por MWh", Int64.Type}}, "en-US")
+				in
+				    Typed
+

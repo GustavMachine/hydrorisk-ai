@@ -1,0 +1,41 @@
+test_annual_reconciliation (test_eda.TestEDA.test_annual_reconciliation) ... ok
+test_balanced_seasonality (test_eda.TestEDA.test_balanced_seasonality) ... ok
+test_count (test_eda.TestEDA.test_count) ... ok
+test_gap_rejected (test_eda.TestEDA.test_gap_rejected) ... ok
+test_h1 (test_eda.TestEDA.test_h1) ... ok
+test_normalized_profile (test_eda.TestEDA.test_normalized_profile) ... ok
+test_partial_year (test_eda.TestEDA.test_partial_year) ... ok
+test_rolling_window (test_eda.TestEDA.test_rolling_window) ... ok
+test_sql_parity (test_eda.TestEDA.test_sql_parity) ... ok
+test_duplicates_rejected (test_forecast.Tests.test_duplicates_rejected) ... ok
+test_exposure (test_forecast.Tests.test_exposure) ... ok
+test_gap_rejected (test_forecast.Tests.test_gap_rejected) ... ok
+test_interval (test_forecast.Tests.test_interval) ... ok
+test_lags (test_forecast.Tests.test_lags) ... ok
+test_metrics (test_forecast.Tests.test_metrics) ... ok
+test_real_dataset (test_forecast.Tests.test_real_dataset) ... ok
+test_seasonal (test_forecast.Tests.test_seasonal) ... ok
+test_temporal_split_and_outputs (test_forecast.Tests.test_temporal_split_and_outputs) ... ok
+test_counts (test_predictive_risk.PredictiveRiskTests.test_counts) ... ok
+test_interval (test_predictive_risk.PredictiveRiskTests.test_interval) ... ok
+test_mismatch (test_predictive_risk.PredictiveRiskTests.test_mismatch) ... ok
+test_no_test_tuning (test_predictive_risk.PredictiveRiskTests.test_no_test_tuning) ... /opt/pyvenv/lib/python3.13/site-packages/pandas/core/indexes/base.py:5144: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f13bd849e40>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_point (test_predictive_risk.PredictiveRiskTests.test_point) ... ok
+test_selection (test_predictive_risk.PredictiveRiskTests.test_selection) ... ok
+test_undefined_precision (test_predictive_risk.PredictiveRiskTests.test_undefined_precision) ... ok
+test_eligible (test_risk.RiskTests.test_eligible) ... ok
+test_episodes (test_risk.RiskTests.test_episodes) ... ok
+test_gap (test_risk.RiskTests.test_gap) ... ok
+test_invalid_threshold (test_risk.RiskTests.test_invalid_threshold) ... ok
+test_invalid_value (test_risk.RiskTests.test_invalid_value) ... ok
+test_missing_month (test_risk.RiskTests.test_missing_month) ... ok
+test_no_leakage (test_risk.RiskTests.test_no_leakage) ... ok
+test_threshold_monotonic (test_risk.RiskTests.test_threshold_monotonic) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.307s
+
+OK

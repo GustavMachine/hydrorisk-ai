@@ -1,0 +1,80 @@
+table Alertas
+	lineageTag: 235718e0-db76-46dc-8d81-9c72f2690001
+
+	measure 'Total TP' = SUM(Alertas[TP])
+		formatString: #,0
+		lineageTag: e4ba11dd-c418-4a4b-8abc-596ebc7b4480
+
+	measure 'Total FP' = SUM(Alertas[FP])
+		formatString: #,0
+		lineageTag: d5f6bc7c-094d-4857-a285-427538515f16
+
+	measure 'Total FN' = SUM(Alertas[FN])
+		formatString: #,0
+		lineageTag: e1f1051b-2649-4b1c-a778-8f9eda99390c
+
+	measure 'Total TN' = SUM(Alertas[TN])
+		formatString: #,0
+		lineageTag: 84cd16d6-451e-45ce-b5fb-c88b0e899178
+
+	measure 'Recall alerta' = DIVIDE([Total TP],[Total TP]+[Total FN])
+		formatString: 0.0%
+		lineageTag: 13dbda4e-2190-4678-899c-5142b566ff48
+
+	measure 'Precision alerta' = DIVIDE([Total TP],[Total TP]+[Total FP])
+		formatString: 0.0%
+		lineageTag: 04ad836a-2ce7-4eba-8e65-1292eba8c4b5
+
+	column Modelo
+		dataType: string
+		lineageTag: 2b7f9294-24f5-49e6-8714-27787c81303a
+		summarizeBy: none
+		sourceColumn: Modelo
+
+	column Metodo
+		dataType: string
+		lineageTag: 05eef320-abe5-4f5b-83c1-4d9c5e5293ed
+		summarizeBy: none
+		sourceColumn: Metodo
+
+	column TP
+		dataType: int64
+		lineageTag: 22205174-f563-40c9-b196-ad47002c2b60
+		summarizeBy: none
+		sourceColumn: TP
+
+	column FP
+		dataType: int64
+		lineageTag: 658b4fba-4375-44d1-99a8-a5f2dec19231
+		summarizeBy: none
+		sourceColumn: FP
+
+	column FN
+		dataType: int64
+		lineageTag: 695cb99e-dfdf-45c8-be32-f1dfdc3f9d84
+		summarizeBy: none
+		sourceColumn: FN
+
+	column TN
+		dataType: int64
+		lineageTag: 8b8e770d-feaa-4945-ae3b-228239c8954a
+		summarizeBy: none
+		sourceColumn: TN
+
+	partition Alertas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Modelo" = nullable text, #"Metodo" = nullable text, #"TP" = nullable number, #"FP" = nullable number, #"FN" = nullable number, #"TN" = nullable number], {
+				        {"gradient_boosting", "point", 0, 0, 3, 15},
+				        {"persistence", "point", 0, 2, 3, 13},
+				        {"random_forest", "point", 0, 0, 3, 15},
+				        {"ridge", "point", 0, 0, 3, 15},
+				        {"seasonal_mean", "point", 0, 0, 3, 15},
+				        {"seasonal_naive", "point", 0, 3, 3, 12},
+				        {"ridge", "lower_bound", 3, 13, 0, 2}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Modelo", type text}, {"Metodo", type text}, {"TP", Int64.Type}, {"FP", Int64.Type}, {"FN", Int64.Type}, {"TN", Int64.Type}}, "en-US")
+				in
+				    Typed
+

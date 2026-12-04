@@ -1,0 +1,50 @@
+table Referencia
+	lineageTag: 69a1d7b3-0462-428e-ad3e-726f45658679
+
+	column 'Referencia GWh'
+		dataType: int64
+		lineageTag: d7c5bbfc-f8e9-4a89-896c-9b2dbc953ff8
+		summarizeBy: none
+		sourceColumn: Referencia GWh
+
+	partition Referencia = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Referencia GWh" = nullable number], {
+				        {1000},
+				        {1100},
+				        {1200},
+				        {1300},
+				        {1400},
+				        {1500},
+				        {1600},
+				        {1700},
+				        {1800},
+				        {1900},
+				        {2000},
+				        {2100},
+				        {2200},
+				        {2300},
+				        {2400},
+				        {2500},
+				        {2600},
+				        {2700},
+				        {2800},
+				        {2900},
+				        {3000},
+				        {3100},
+				        {3200},
+				        {3300},
+				        {3400},
+				        {3500},
+				        {3600},
+				        {3700},
+				        {3800},
+				        {3900},
+				        {4000}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Referencia GWh", Int64.Type}}, "en-US")
+				in
+				    Typed
+

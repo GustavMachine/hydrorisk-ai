@@ -1,0 +1,133 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "costtable",
+  "position": {
+    "x": 24,
+    "y": 536,
+    "z": 5000,
+    "height": 240,
+    "width": 1392,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Politicas"
+                    }
+                  },
+                  "Property": "Politica"
+                }
+              },
+              "queryRef": "Politicas.Politica",
+              "nativeQueryRef": "Politica",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Politicas"
+                    }
+                  },
+                  "Property": "Costo hipotetico PEN"
+                }
+              },
+              "queryRef": "Politicas.Costo hipotetico PEN",
+              "nativeQueryRef": "Costo hipotetico PEN",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Comparación económica'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173B58'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f780fe10ae7aaceb96fb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Politicas"
+              }
+            },
+            "Property": "Politica"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "30e517d7f0e436d24c72",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Politicas"
+              }
+            },
+            "Property": "Costo hipotetico PEN"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

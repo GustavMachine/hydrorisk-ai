@@ -1,0 +1,7 @@
+/opt/pyvenv/lib/python3.13/site-packages/pandas/core/internals/blocks.py:2728: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fb45b1a1f30>
+  return klass(values, ndim=ndim, placement=placement, refs=refs)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+----------------------------------------------------------------------
+Ran 42 tests in 0.406s
+
+OK

@@ -1,0 +1,224 @@
+table Politicas
+	lineageTag: 029d2ccf-07e0-476f-91a1-4df205c347df
+
+	measure 'Costo hipotetico PEN' = ```
+			
+			        VAR RefGWh =
+			            SELECTEDVALUE('Referencia'[Referencia GWh], 2200)
+			        VAR PrecioDeficit =
+			            SELECTEDVALUE('Precio'[Precio PEN por MWh], 180)
+			        VAR PrecioExceso =
+			            SELECTEDVALUE('Exceso'[Precio exceso], 60)
+			        VAR Participacion =
+			            SELECTEDVALUE('Participación'[Participación %], 0.01)
+			        RETURN
+			            SUMX(
+			                'Politicas',
+			                VAR Necesidad = MAX(0, RefGWh - 'Politicas'[Real])
+			                VAR Reserva = MAX(0, RefGWh - 'Politicas'[Pronostico])
+			                VAR Deficit = MAX(0, Necesidad - Reserva)
+			                VAR Excedente = MAX(0, Reserva - Necesidad)
+			                RETURN
+			                    (Deficit * PrecioDeficit + Excedente * PrecioExceso)
+			                    * 1000 * Participacion
+			            )
+			```
+		formatString: "S/ "#,0
+		lineageTag: 19eec576-e689-4e13-a002-a8b2cf5f6ef4
+
+	column Politica
+		dataType: string
+		lineageTag: 1aa4cba4-1645-4469-83a0-e9d1e63fbeb1
+		summarizeBy: none
+		sourceColumn: Politica
+
+	column Periodo
+		dataType: string
+		lineageTag: 28b95d67-2cbd-4fb6-97e4-cbf07949dbb9
+		summarizeBy: none
+		sourceColumn: Periodo
+
+	column Real
+		dataType: double
+		lineageTag: 7ddf0948-2346-4f52-aca9-d3d04f583244
+		summarizeBy: none
+		sourceColumn: Real
+
+	column Pronostico
+		dataType: double
+		lineageTag: a56621bb-0f59-44fe-8a29-fc1f01164210
+		summarizeBy: none
+		sourceColumn: Pronostico
+
+	partition Politicas = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Politica" = nullable text, #"Periodo" = nullable text, #"Real" = nullable number, #"Pronostico" = nullable number], {
+				        {"persistence", "2023-01", 2848.6, 2108.1},
+				        {"seasonal_naive", "2023-01", 2848.6, 2960.4},
+				        {"seasonal_mean", "2023-01", 2848.6, 2943.6},
+				        {"ridge", "2023-01", 2848.6, 2794.857851985438},
+				        {"random_forest", "2023-01", 2848.6, 2839.4032708693107},
+				        {"gradient_boosting", "2023-01", 2848.6, 2820.39905782734},
+				        {"persistence", "2023-02", 2988.2, 2848.6},
+				        {"seasonal_naive", "2023-02", 2988.2, 2950.1},
+				        {"seasonal_mean", "2023-02", 2988.2, 2799.6857142857143},
+				        {"ridge", "2023-02", 2988.2, 2989.189482139677},
+				        {"random_forest", "2023-02", 2988.2, 2966.841001470305},
+				        {"gradient_boosting", "2023-02", 2988.2, 2968.251855211638},
+				        {"persistence", "2023-03", 2892.0, 2988.2},
+				        {"seasonal_naive", "2023-03", 2892.0, 3265.3},
+				        {"seasonal_mean", "2023-03", 2892.0, 2957.6428571428573},
+				        {"ridge", "2023-03", 2892.0, 3056.4936645630764},
+				        {"random_forest", "2023-03", 2892.0, 3084.739044578093},
+				        {"gradient_boosting", "2023-03", 2892.0, 3098.490708564532},
+				        {"persistence", "2023-04", 2968.4, 2892.0},
+				        {"seasonal_naive", "2023-04", 2968.4, 3164.4},
+				        {"seasonal_mean", "2023-04", 2968.4, 2900.3571428571427},
+				        {"ridge", "2023-04", 2968.4, 2940.727266269538},
+				        {"random_forest", "2023-04", 2968.4, 3027.351439083065},
+				        {"gradient_boosting", "2023-04", 2968.4, 3021.79749371699},
+				        {"persistence", "2023-05", 2503.9, 2968.4},
+				        {"seasonal_naive", "2023-05", 2503.9, 2684.2},
+				        {"seasonal_mean", "2023-05", 2503.9, 2612.542857142857},
+				        {"ridge", "2023-05", 2503.9, 2776.6219313718384},
+				        {"random_forest", "2023-05", 2503.9, 2808.5999785903014},
+				        {"gradient_boosting", "2023-05", 2503.9, 2791.872332549028},
+				        {"persistence", "2023-06", 1809.2, 2503.9},
+				        {"seasonal_naive", "2023-06", 1809.2, 2261.8},
+				        {"seasonal_mean", "2023-06", 1809.2, 2123.0285714285715},
+				        {"ridge", "2023-06", 1809.2, 2368.93452057321},
+				        {"random_forest", "2023-06", 1809.2, 2478.003579163483},
+				        {"gradient_boosting", "2023-06", 1809.2, 2366.480868986563},
+				        {"persistence", "2023-07", 1725.5, 1809.2},
+				        {"seasonal_naive", "2023-07", 1725.5, 2031.9},
+				        {"seasonal_mean", "2023-07", 1725.5, 1990.4142857142856},
+				        {"ridge", "2023-07", 1725.5, 1961.661198347632},
+				        {"random_forest", "2023-07", 1725.5, 2041.1085305079675},
+				        {"gradient_boosting", "2023-07", 1725.5, 2010.380479800784},
+				        {"persistence", "2023-08", 1707.7, 1725.5},
+				        {"seasonal_naive", "2023-08", 1707.7, 1997.3},
+				        {"seasonal_mean", "2023-08", 1707.7, 1905.9857142857145},
+				        {"ridge", "2023-08", 1707.7, 1886.781014244223},
+				        {"random_forest", "2023-08", 1707.7, 1982.3684041117583},
+				        {"gradient_boosting", "2023-08", 1707.7, 2060.31153350501},
+				        {"persistence", "2023-09", 1552.3, 1707.7},
+				        {"seasonal_naive", "2023-09", 1552.3, 1907.8},
+				        {"seasonal_mean", "2023-09", 1552.3, 1834.142857142857},
+				        {"ridge", "2023-09", 1552.3, 1861.0049993617465},
+				        {"random_forest", "2023-09", 1552.3, 2125.3312192723943},
+				        {"gradient_boosting", "2023-09", 1552.3, 2337.304705612932},
+				        {"persistence", "2023-10", 2040.9, 1552.3},
+				        {"seasonal_naive", "2023-10", 2040.9, 2007.4},
+				        {"seasonal_mean", "2023-10", 2040.9, 2172.2714285714287},
+				        {"ridge", "2023-10", 2040.9, 1914.581052356124},
+				        {"random_forest", "2023-10", 2040.9, 2096.835409700944},
+				        {"gradient_boosting", "2023-10", 2040.9, 2005.4765488920823},
+				        {"persistence", "2023-11", 2260.8, 2040.9},
+				        {"seasonal_naive", "2023-11", 2260.8, 1823.5},
+				        {"seasonal_mean", "2023-11", 2260.8, 2171.0714285714284},
+				        {"ridge", "2023-11", 2260.8, 2234.9699515790794},
+				        {"random_forest", "2023-11", 2260.8, 2208.2948258006613},
+				        {"gradient_boosting", "2023-11", 2260.8, 2051.606741198917},
+				        {"persistence", "2023-12", 3210.9, 2260.8},
+				        {"seasonal_naive", "2023-12", 3210.9, 2108.1},
+				        {"seasonal_mean", "2023-12", 3210.9, 2611.914285714286},
+				        {"ridge", "2023-12", 3210.9, 2529.744827405895},
+				        {"random_forest", "2023-12", 3210.9, 2517.946274116996},
+				        {"gradient_boosting", "2023-12", 3210.9, 2595.494056060176},
+				        {"persistence", "2024-01", 3349.1, 3210.9},
+				        {"seasonal_naive", "2024-01", 3349.1, 2848.6},
+				        {"seasonal_mean", "2024-01", 3349.1, 2931.725},
+				        {"ridge", "2024-01", 3349.1, 3118.3809655258237},
+				        {"random_forest", "2024-01", 3349.1, 2972.3787304603243},
+				        {"gradient_boosting", "2024-01", 3349.1, 2940.996275886014},
+				        {"persistence", "2024-02", 3074.8, 3349.1},
+				        {"seasonal_naive", "2024-02", 3074.8, 2988.2},
+				        {"seasonal_mean", "2024-02", 3074.8, 2823.25},
+				        {"ridge", "2024-02", 3074.8, 3188.8353798430485},
+				        {"random_forest", "2024-02", 3074.8, 3076.113333436997},
+				        {"gradient_boosting", "2024-02", 3074.8, 3040.003493135641},
+				        {"persistence", "2024-03", 3170.0, 3074.8},
+				        {"seasonal_naive", "2024-03", 3170.0, 2892.0},
+				        {"seasonal_mean", "2024-03", 3170.0, 2949.4375},
+				        {"ridge", "2024-03", 3170.0, 3100.8668067192816},
+				        {"random_forest", "2024-03", 3170.0, 3060.6443487653423},
+				        {"gradient_boosting", "2024-03", 3170.0, 2991.1548271105107},
+				        {"persistence", "2024-04", 3304.6, 3170.0},
+				        {"seasonal_naive", "2024-04", 3304.6, 2968.4},
+				        {"seasonal_mean", "2024-04", 3304.6, 2908.8625},
+				        {"ridge", "2024-04", 3304.6, 2974.381109953744},
+				        {"random_forest", "2024-04", 3304.6, 3036.553184744023},
+				        {"gradient_boosting", "2024-04", 3304.6, 3014.351557712946},
+				        {"persistence", "2024-05", 2745.8, 3304.6},
+				        {"seasonal_naive", "2024-05", 2745.8, 2503.9},
+				        {"seasonal_mean", "2024-05", 2745.8, 2598.9625},
+				        {"ridge", "2024-05", 2745.8, 2736.8297455721367},
+				        {"random_forest", "2024-05", 2745.8, 2687.4649746392497},
+				        {"gradient_boosting", "2024-05", 2745.8, 2611.146080039557},
+				        {"persistence", "2024-06", 2119.9, 2745.8},
+				        {"seasonal_naive", "2024-06", 2119.9, 1809.2},
+				        {"seasonal_mean", "2024-06", 2119.9, 2083.8},
+				        {"ridge", "2024-06", 2119.9, 2170.2610458856493},
+				        {"random_forest", "2024-06", 2119.9, 2145.737503668881},
+				        {"gradient_boosting", "2024-06", 2119.9, 2198.340921250384},
+				        {"ridge_lower", "2023-01", 2848.6, 2236.1831300659483},
+				        {"ridge_lower", "2023-02", 2988.2, 2430.514760220187},
+				        {"ridge_lower", "2023-03", 2892.0, 2497.8189426435865},
+				        {"ridge_lower", "2023-04", 2968.4, 2382.0525443500483},
+				        {"ridge_lower", "2023-05", 2503.9, 2217.9472094523485},
+				        {"ridge_lower", "2023-06", 1809.2, 1810.2597986537205},
+				        {"ridge_lower", "2023-07", 1725.5, 1402.9864764281415},
+				        {"ridge_lower", "2023-08", 1707.7, 1328.1062923247327},
+				        {"ridge_lower", "2023-09", 1552.3, 1302.3302774422566},
+				        {"ridge_lower", "2023-10", 2040.9, 1355.906330436634},
+				        {"ridge_lower", "2023-11", 2260.8, 1676.2952296595895},
+				        {"ridge_lower", "2023-12", 3210.9, 1971.0701054864053},
+				        {"ridge_lower", "2024-01", 3349.1, 2559.7062436063334},
+				        {"ridge_lower", "2024-02", 3074.8, 2630.1606579235586},
+				        {"ridge_lower", "2024-03", 3170.0, 2542.192084799792},
+				        {"ridge_lower", "2024-04", 3304.6, 2415.706388034254},
+				        {"ridge_lower", "2024-05", 2745.8, 2178.155023652647},
+				        {"ridge_lower", "2024-06", 2119.9, 1611.5863239661594},
+				        {"no_reserve", "2023-01", 2848.6, 2200.0},
+				        {"no_reserve", "2023-02", 2988.2, 2200.0},
+				        {"no_reserve", "2023-03", 2892.0, 2200.0},
+				        {"no_reserve", "2023-04", 2968.4, 2200.0},
+				        {"no_reserve", "2023-05", 2503.9, 2200.0},
+				        {"no_reserve", "2023-06", 1809.2, 2200.0},
+				        {"no_reserve", "2023-07", 1725.5, 2200.0},
+				        {"no_reserve", "2023-08", 1707.7, 2200.0},
+				        {"no_reserve", "2023-09", 1552.3, 2200.0},
+				        {"no_reserve", "2023-10", 2040.9, 2200.0},
+				        {"no_reserve", "2023-11", 2260.8, 2200.0},
+				        {"no_reserve", "2023-12", 3210.9, 2200.0},
+				        {"no_reserve", "2024-01", 3349.1, 2200.0},
+				        {"no_reserve", "2024-02", 3074.8, 2200.0},
+				        {"no_reserve", "2024-03", 3170.0, 2200.0},
+				        {"no_reserve", "2024-04", 3304.6, 2200.0},
+				        {"no_reserve", "2024-05", 2745.8, 2200.0},
+				        {"no_reserve", "2024-06", 2119.9, 2200.0},
+				        {"full_reserve", "2023-01", 2848.6, 0.0},
+				        {"full_reserve", "2023-02", 2988.2, 0.0},
+				        {"full_reserve", "2023-03", 2892.0, 0.0},
+				        {"full_reserve", "2023-04", 2968.4, 0.0},
+				        {"full_reserve", "2023-05", 2503.9, 0.0},
+				        {"full_reserve", "2023-06", 1809.2, 0.0},
+				        {"full_reserve", "2023-07", 1725.5, 0.0},
+				        {"full_reserve", "2023-08", 1707.7, 0.0},
+				        {"full_reserve", "2023-09", 1552.3, 0.0},
+				        {"full_reserve", "2023-10", 2040.9, 0.0},
+				        {"full_reserve", "2023-11", 2260.8, 0.0},
+				        {"full_reserve", "2023-12", 3210.9, 0.0},
+				        {"full_reserve", "2024-01", 3349.1, 0.0},
+				        {"full_reserve", "2024-02", 3074.8, 0.0},
+				        {"full_reserve", "2024-03", 3170.0, 0.0},
+				        {"full_reserve", "2024-04", 3304.6, 0.0},
+				        {"full_reserve", "2024-05", 2745.8, 0.0},
+				        {"full_reserve", "2024-06", 2119.9, 0.0}
+				    }),
+				    Typed = Table.TransformColumnTypes(Source, {{"Politica", type text}, {"Periodo", type text}, {"Real", type number}, {"Pronostico", type number}}, "en-US")
+				in
+				    Typed
+
