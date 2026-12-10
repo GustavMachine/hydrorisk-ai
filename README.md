@@ -1,4 +1,22 @@
-# HydroRisk AI — From Historical Analytics to Predictive Risk Intelligence
+# Análisis de riesgos en la generación hidroeléctrica
+
+Quise entender cómo cambia la generación hidroeléctrica en el Perú a lo largo del año y si los datos históricos permiten anticipar periodos de baja producción. Analicé 102 meses de información y comparé seis modelos de pronóstico. Preparé reportes en Excel y Power BI para facilitar la interpretación de los resultados.
+
+**[Ver demostración interactiva](https://gustavmachine.github.io/hydrorisk-ai/)** · [English / original technical documentation](README.en.md)
+
+## Resultados y alcance
+
+El modelo Ridge redujo el error absoluto medio un 38,91% frente a la referencia seleccionada. Sin embargo, su pronóstico puntual no anticipó los tres eventos críticos evaluados. Los escenarios económicos son hipotéticos.
+
+## Herramientas utilizadas
+
+Python, SQL, Excel, Power BI.
+
+## Documentación técnica
+
+A continuación se conserva la documentación original, con sus instrucciones, resultados y limitaciones.
+
+## HydroRisk AI — From Historical Analytics to Predictive Risk Intelligence
 
 Proyecto personal de ingeniería aplicada | Perú | P01 | V2
 
